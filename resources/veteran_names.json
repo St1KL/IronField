@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Пётр Захаров",
+    "rank": "Сержант",
+    "faction": "USSR",
+    "year": 1918,
+    "is_veteran": true
+  },
+  {
+    "name": "Иван Громов",
+    "rank": "Рядовой",
+    "faction": "USSR",
+    "year": 1922,
+    "is_veteran": true
+  },
+  {
+    "name": "John Williams",
+    "rank": "Private",
+    "faction": "UK",
+    "year": 1920,
+    "is_veteran": true
+  },
+  {
+    "name": "Robert Miller",
+    "rank": "Corporal",
+    "faction": "USA",
+    "year": 1921,
+    "is_veteran": true
+  }
+]

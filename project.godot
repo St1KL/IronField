@@ -1,0 +1,117 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Project Ironfield"
+config/description="Top-Down WWII Action Shooter"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.6", "Forward Plus")
+
+[autoload]
+
+GameManager="*res://scripts/systems/GameManager.gd"
+MemorialManager="*res://scripts/systems/MemorialManager.gd"
+SquadManager="*res://scripts/systems/SquadManager.gd"
+MissionManager="*res://scripts/systems/MissionManager.gd"
+PostProcessManager="*res://scripts/systems/PostProcessManager.gd"
+DialogueSystem="*res://scripts/systems/DialogueSystem.gd"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+
+[input]
+
+move_up={
+"deadzone": 0.2,
+"events": [{
+"physical_keycode": 87,
+"type": "key"
+}]
+}
+move_down={
+"deadzone": 0.2,
+"events": [{
+"physical_keycode": 83,
+"type": "key"
+}]
+}
+move_left={
+"deadzone": 0.2,
+"events": [{
+"physical_keycode": 65,
+"type": "key"
+}]
+}
+move_right={
+"deadzone": 0.2,
+"events": [{
+"physical_keycode": 68,
+"type": "key"
+}]
+}
+shoot={
+"deadzone": 0.2,
+"events": [{
+"button_index": 1,
+"type": "mouse_button"
+}]
+}
+aim={
+"deadzone": 0.2,
+"events": [{
+"button_index": 2,
+"type": "mouse_button"
+}]
+}
+reload={
+"deadzone": 0.2,
+"events": [{
+"physical_keycode": 82,
+"type": "key"
+}]
+}
+sprint={
+"deadzone": 0.2,
+"events": [{
+"physical_keycode": 4194325,
+"type": "key"
+}]
+}
+prone={
+"deadzone": 0.2,
+"events": [{
+"physical_keycode": 67,
+"type": "key"
+}]
+}
+interact={
+"deadzone": 0.2,
+"events": [{
+"physical_keycode": 69,
+"type": "key"
+}]
+}
+switch_soldier={
+"deadzone": 0.2,
+"events": [{
+"physical_keycode": 81,
+"type": "key"
+}]
+}
+map_toggle={
+"deadzone": 0.2,
+"events": [{
+"physical_keycode": 4194368,
+"type": "key"
+}]
+}

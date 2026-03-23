@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cfuodt08w51ww"]
+
+[ext_resource type="PackedScene" uid="uid://cw4s4rh7ebc1f" path="res://assets/machine/SM_t_26.glb" id="1_xfy8t"]
+
+[node name="Tank" type="Node3D" unique_id=1331191341]
+
+[node name="SM_t_26" parent="." unique_id=941362197 instance=ExtResource("1_xfy8t")]

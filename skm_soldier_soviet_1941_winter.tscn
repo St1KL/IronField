@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://dik7sy24b573l"]
+
+[ext_resource type="PackedScene" uid="uid://e127kyl3tp3v" path="res://assets/characters/soviet_soldier/SKM_soldier_soviet_1941_winter.glb" id="1_vyfcm"]
+[ext_resource type="AnimationLibrary" uid="uid://rr8j21p8m4br" path="res://assets/characters/soviet_soldier/Skeleton_soldier_walk_with_rifle.glb" id="2_p1pi8"]
+
+[node name="SKM_soldier_soviet_1941_winter" unique_id=1205912464 instance=ExtResource("1_vyfcm")]
+
+[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(986326117) index="0" unique_id=1745066175]
+bones/0/position = Vector3(0.67250425, -0.6882949, -81.16641)
+bones/0/rotation = Quaternion(-0.7264706, -0.06274773, 0.07845405, 0.6798148)
+bones/1/rotation = Quaternion(0.028300373, -0.010815605, -0.0083701145, 0.99950594)
+bones/2/rotation = Quaternion(0.0124549065, -0.0029496653, -0.0036712724, 0.99991137)
+bones/3/rotation = Quaternion(0.012446504, -0.0032149141, -0.0018333901, 0.9999157)
+bones/4/rotation = Quaternion(0.011375723, 0.009983077, 0.0049294033, 0.9998734)
+bones/5/rotation = Quaternion(-0.012315158, 0.09360143, -0.023473883, 0.9952568)
+bones/7/rotation = Quaternion(-0.6935277, -0.2790247, 0.5671151, -0.345753)
+bones/8/rotation = Quaternion(0.28234157, 0.13281755, 0.1183393, 0.94267625)
+bones/9/position = Vector3(3.0149602e-06, 17.99914, 2.6994967e-06)
+bones/9/rotation = Quaternion(0.04444119, -0.07920588, 0.39757785, 0.9130626)
+bones/10/position = Vector3(-4.0438326e-06, 32.659157, -2.064614e-06)
+bones/10/rotation = Quaternion(0.13041806, -0.95788085, 0.042769194, 0.25224254)
+bones/11/rotation = Quaternion(0.46953863, -0.0121738855, -0.11534437, 0.87526053)
+bones/12/position = Vector3(4.8874645e-06, 1.0491009, -3.9340407e-06)
+bones/12/rotation = Quaternion(0.5445262, -0.0243925, -0.10305997, 0.8320306)
+bones/13/position = Vector3(0.15740323, 1.5940509, 0.07445723)
+bones/13/rotation = Quaternion(0.36579666, -0.08966388, 0.14711188, 0.9146099)
+bones/14/position = Vector3(0.4838996, 0.8520763, -0.3552027)
+bones/15/rotation = Quaternion(0.6555422, -0.3560351, 0.51013905, 0.4280908)
+bones/16/rotation = Quaternion(0.17796664, -0.2939122, -0.23087732, 0.9102962)
+bones/17/position = Vector3(-1.6818336e-07, 17.998688, 4.0326236e-06)
+bones/17/rotation = Quaternion(0.061520737, 0.07593728, -0.6829121, 0.7239336)
+bones/18/position = Vector3(-2.918525e-06, 32.648464, 1.31482075e-05)
+bones/18/rotation = Quaternion(0.16929664, 0.27853686, 0.1729472, 0.9294327)
+bones/19/rotation = Quaternion(0.17469561, -0.18168372, -0.0086711245, 0.9676763)
+bones/20/rotation = Quaternion(0.3042462, -0.01957255, 0.018420521, 0.9522142)
+bones/21/rotation = Quaternion(0.65858227, -0.010500755, -0.15571986, 0.7361457)
+bones/22/position = Vector3(-0.13371, 1.1698805, -0.21592009)
+bones/23/rotation = Quaternion(0.09452399, 0.08029702, 0.9921106, -0.018282738)
+bones/24/rotation = Quaternion(-0.13534354, -0.082064465, 0.07511365, 0.98453313)
+bones/25/rotation = Quaternion(0.46901533, -0.09162549, 0.0074915597, 0.87839246)
+bones/26/rotation = Quaternion(0.28068227, -0.08117299, 0.027841488, 0.9559567)
+bones/28/rotation = Quaternion(-0.12188042, -0.03848962, 0.9916132, 0.019160783)
+bones/29/rotation = Quaternion(-0.17932253, 0.08095437, -0.08771187, 0.9765226)
+bones/30/rotation = Quaternion(0.5918874, 0.13315773, 0.0038321293, 0.79493636)
+bones/31/rotation = Quaternion(0.3180313, 0.09097829, -0.02845971, 0.94327575)
+
+[node name="mixamorig_HeadTop_End" parent="Armature/Skeleton3D" index="0" unique_id=1228690639]
+transform = Transform3D(0.99940145, 0.023414819, -0.025464907, 0.02443941, 0.04308515, 0.99877244, 0.024483252, -0.99879706, 0.042487003, -0.44092104, 7.809056, -176.64363)
+
+[node name="AnimationPlayer" parent="." index="1" unique_id=1420469189]
+libraries/Skeleton_soldier_walk_with_rifle = ExtResource("2_p1pi8")
