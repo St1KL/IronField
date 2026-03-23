@@ -1,0 +1,32 @@
+{
+  "names": {
+    "USSR": [
+      "Алексей Громов", "Иван Соколов", "Пётр Морозов", "Дмитрий Волков",
+      "Николай Козлов", "Василий Попов", "Михаил Новиков", "Андрей Лебедев",
+      "Сергей Зайцев", "Фёдор Орлов", "Борис Захаров", "Георгий Смирнов",
+      "Владимир Кузнецов", "Антон Васильев", "Степан Петров", "Григорий Семёнов",
+      "Павел Голубев", "Евгений Виноградов", "Константин Богданов", "Виктор Соловьёв"
+    ],
+    "UK": [
+      "Thomas Hart", "James Cooper", "William Hughes", "Robert Campbell",
+      "Arthur Davies", "George Wilson", "Henry Thompson", "Edward Clarke",
+      "Charles Moore", "Frederick Walker", "Albert Evans", "Harold Green"
+    ],
+    "USA": [
+      "James Cole", "Robert Johnson", "William Davis", "Charles Wilson",
+      "Thomas Anderson", "Joseph White", "Richard Martin", "Daniel Brown",
+      "Michael Taylor", "Paul Jackson", "Frank Harris", "Raymond Lewis"
+    ],
+    "DE": [
+      "Klaus Müller", "Hans Schmidt", "Werner Braun", "Karl Wagner",
+      "Friedrich Fischer", "Heinrich Koch", "Otto Bauer", "Ernst Weber",
+      "Helmut Schulz", "Gerhard Hoffmann", "Walter Richter", "Erich Hartmann"
+    ]
+  },
+  "veterans": [
+    { "name": "Пётр Захаров",    "faction": "USSR", "is_veteran": true },
+    { "name": "Иван Демидов",    "faction": "USSR", "is_veteran": true },
+    { "name": "Семён Кравченко", "faction": "USSR", "is_veteran": true },
+    { "name": "Яков Федосеев",   "faction": "USSR", "is_veteran": true }
+  ]
+}

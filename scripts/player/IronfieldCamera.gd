@@ -1,51 +1,59 @@
 extends Camera3D
 class_name IronfieldCamera
 
+# ═══════════════════════════════════════════════════════
+# КАМЕРА — изометрия 56°, следует за солдатом
+# Стиль Foxhole: камера сзади-сбоку
+# ═══════════════════════════════════════════════════════
+
 @export var height: float = 18.0
-@export var follow_lerp: float = 0.15
-@export var mouse_offset_strength: float = 2.0
-@export var fly_duration: float = 1.5
+@export var follow_lerp: float = 0.10
+@export var mouse_offset: float = 1.5
+@export var cam_offset: Vector3 = Vector3(0, 0, 8)
+@export var fly_duration: float = 1.2
 
 var target: Node3D = null
-var _fly_target: Vector3 = Vector3.ZERO
-var _is_flying: bool = false
-var _fly_timer: float = 0.0
+var _fly_to: Vector3 = Vector3.ZERO
+var _flying: bool = false
+var _fly_t: float = 0.0
+var _ready_flag: bool = false
 
 func _ready() -> void:
 	fov = 45.0
 	rotation_degrees.x = -56.0
-	position.y = height
 
 func _process(delta: float) -> void:
-	if _is_flying:
-		_process_fly(delta)
+	if _flying:
+		_fly_t += delta
+		global_position = global_position.lerp(_fly_to, 0.1)
+		if _fly_t >= fly_duration:
+			_flying = false
 	elif target and is_instance_valid(target):
-		_follow_target()
+		_follow()
 
-func _follow_target() -> void:
-	var mouse_offset = _get_mouse_world_offset()
-	var desired = target.global_position + mouse_offset * mouse_offset_strength
-	desired.y = height
-	global_position = global_position.lerp(desired, follow_lerp)
+func _follow() -> void:
+	var base    = target.global_position + cam_offset
+	base.y      = height
+	var mo      = _mouse_offset() * mouse_offset
+	var desired = base + mo
+	desired.y   = height
+	if not _ready_flag:
+		global_position = desired
+		_ready_flag     = true
+	else:
+		global_position = global_position.lerp(desired, follow_lerp)
 
-func _get_mouse_world_offset() -> Vector3:
-	var mouse   = get_viewport().get_mouse_position()
-	var vp_size = get_viewport().get_visible_rect().size
-	var nx = (mouse.x / vp_size.x - 0.5) * 2.0
-	var nz = (mouse.y / vp_size.y - 0.5) * 2.0
-	return Vector3(nx, 0, nz)
+func _mouse_offset() -> Vector3:
+	var m  = get_viewport().get_mouse_position()
+	var vs = get_viewport().get_visible_rect().size
+	return Vector3((m.x / vs.x - 0.5) * 2.0, 0, (m.y / vs.y - 0.5) * 2.0)
 
-func fly_to(world_pos: Vector3) -> void:
-	_fly_target   = world_pos
-	_fly_target.y = height
-	_is_flying    = true
-	_fly_timer    = 0.0
+func set_target(t: Node3D) -> void:
+	target      = t
+	_ready_flag = false
 
-func _process_fly(delta: float) -> void:
-	_fly_timer += delta
-	global_position = global_position.lerp(_fly_target, 0.06)
-	if _fly_timer >= fly_duration:
-		_is_flying = false
-
-func set_target(new_target: Node3D) -> void:
-	target = new_target
+func fly_to(pos: Vector3) -> void:
+	_fly_to    = pos + cam_offset
+	_fly_to.y  = height
+	_flying    = true
+	_fly_t     = 0.0

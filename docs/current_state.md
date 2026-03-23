@@ -6,113 +6,67 @@ _Обновлено: Март 2026_
 
 ## ✅ СДЕЛАНО
 
-### Документация
-- [x] GDD v0.3 (полный, 13 разделов) — `docs/gdd.md`
-- [x] master_context.md — архитектура и решения
-- [x] current_state.md — этот файл
-
-### Godot проект — код
-- [x] `GameManager.gd` — центральный менеджер состояния (Autoload)
+### Код (все скрипты рабочие)
+- [x] `Soldier.gd` — движение WASD, поворот к мыши, стрельба, здоровье, анимации авто
+- [x] `IronfieldCamera.gd` — камера 56° Foxhole стиль, следует за солдатом, телепорт при смене
+- [x] `Bullet.gd` — физический raycast, урон, вспышка
+- [x] `Enemy.gd` — AI патруль→тревога→бой→отступление, NavigationAgent
+- [x] `GameManager.gd` — состояние игры, кампании (Autoload)
 - [x] `MemorialManager.gd` — Книга Памяти, имена ветеранов (Autoload)
-- [x] `SquadManager.gd` — управление отрядом, переключение солдат (Autoload)
-- [x] `MissionManager.gd` — задачи, прогресс миссии (Autoload)
+- [x] `SquadManager.gd` — отряд, переключение солдат (Autoload)
+- [x] `MissionManager.gd` — задачи, прогресс (Autoload)
 - [x] `PostProcessManager.gd` — динамическое настроение сцены (Autoload)
-- [x] `DialogueSystem.gd` — система диалогов, очередь (Autoload)
-- [x] `DialogueTrigger.gd` — зона-триггер для диалогов
-- [x] `Soldier.gd` — игровой персонаж, движение, стрельба, здоровье
-- [x] `IronfieldCamera.gd` — камера 56°, следование, перелёт
-- [x] `Bullet.gd` — пуля с raycast и вспышкой
-- [x] `Enemy.gd` — AI (патруль → тревога → бой → отступление)
-- [x] `HUD.gd` — интерфейс (здоровье, патроны, имя солдата)
-- [x] `MemorialScreen.gd` — экран памяти после миссии
-- [x] `main.gd` — главная сцена, спавн, среда, соединение систем
-- [x] `project.godot` — с Autoload прописанным (не нужно вручную)
+- [x] `DialogueSystem.gd` — очередь диалогов (Autoload)
 
-### 3D ассеты
-- [x] Советский солдат — зимняя шинель, 5641 треугольник
-- [x] Текстуры — в Substance Painter, Foxhole стиль
-- [x] Ретопология через Quad Remesher
+### Сцены
+- [x] `Soldier.tscn` — куб-плейсхолдер, готов к замене на GLB
+- [x] `Enemy.tscn` — куб-плейсхолдер красный
+- [x] `bullet.tscn` — маленькая сфера
+- [x] `Main.tscn` — тестовая сцена, всё подключено
 
-### Исправленные ошибки (v0.2 → v0.3)
-- [x] `MemorialManager` — ошибка типов `Array[Dictionary]` → `Array`
-- [x] `IronfieldCamera` — unused parameter `delta`
-- [x] `DialogueSystem` — unused variable `data`
-- [x] `GameManager` — убраны неиспользуемые signals
-- [x] Удалены дубликаты: `soldier.gd`, `squad_manager.gd`, `game_manager.gd`
-- [x] `project.godot` — Autoload прописан автоматически
+### 3D Ассеты (ещё не в сцене)
+- [x] Советский зимний солдат — GLB с анимациями Mixamo
+- [x] Советский летний солдат — GLB
+- [x] Немецкие солдаты (3 варианта) — GLB
+- [x] Танк Т-26 — GLB с текстурами
 
 ---
 
 ## 🔄 В ПРОЦЕССЕ
 
-- [ ] Mixamo — скачаны анимации, ещё не импортированы в Godot
-- [ ] Сцены `.tscn` не созданы (только скрипты)
+- [ ] Подключить GLB солдатов к Soldier.tscn (заменить куб)
+- [ ] Подключить GLB врагов к Enemy.tscn
+- [ ] NavigationMesh в Main.tscn (враги пока не двигаются по карте)
+- [ ] HUD (здоровье, патроны)
 
 ---
 
-## ⏳ СЛЕДУЮЩИЕ ШАГИ (по порядку)
+## ⏳ СЛЕДУЮЩИЕ ШАГИ
 
-### Шаг 1 — Создать базовые сцены в Godot
+### Шаг 1 — NavigationMesh
 ```
-scenes/components/soldier.tscn   — персонаж игрока
-scenes/components/enemy.tscn     — враг
-scenes/components/bullet.tscn    — пуля
-scenes/main.tscn                 — тестовая сцена
-```
-
-### Шаг 2 — Импортировать солдата
-```
-1. Закинуть FBX из Mixamo в assets/characters/soviet_soldier/
-2. Импортировать как Scene (With Skin — основной файл)
-3. Остальные анимации — как Animation Library
-4. Назначить текстуры через StandardMaterial3D
+Main.tscn → добавить NavigationRegion3D
+Mesh → земля → NavigationMesh
+Bake — враги начнут двигаться
 ```
 
-### Шаг 3 — Собрать soldier.tscn
+### Шаг 2 — Заменить кубы на GLB
 ```
-CharacterBody3D (Soldier.gd)
-├── CollisionShape3D (CapsuleShape, h=1.8, r=0.35)
-├── Mesh (Node3D) ← импортированный .glb
-│   └── AnimationPlayer
-├── GunPivot (Node3D, позиция ~правая рука)
-│   └── Muzzle (Node3D)
-└── NavigationAgent3D
+Soldier.tscn — убрать BoxMesh, добавить GLB солдата
+Enemy.tscn   — убрать BoxMesh, добавить GLB немца
 ```
 
-### Шаг 4 — Собрать enemy.tscn
+### Шаг 3 — HUD
 ```
-CharacterBody3D (Enemy.gd)
-├── CollisionShape3D
-├── Mesh + AnimationPlayer
-├── GunPivot/Muzzle
-├── NavigationAgent3D
-└── DetectionArea (Area3D, CollisionShape сфера r=15)
+scenes/ui/hud.tscn — CanvasLayer
+  HealthBar, AmmoLabel, SoldierName
 ```
 
-### Шаг 5 — Собрать main.tscn и запустить
+### Шаг 4 — Первая миссия
 ```
-Node3D (main.gd)
-├── Camera3D (IronfieldCamera.gd)
-├── WorldEnvironment
-├── DirectionalLight3D x2
-├── NavigationRegion3D + MeshInstance (земля)
-├── SquadSpawnPoints (Node3D с дочерними Marker3D)
-└── EnemySpawnPoints (Node3D с дочерними Marker3D)
+scenes/missions/stalingrad_01.tscn
+  Карта, враги, диалоги, задачи
 ```
-
-### Шаг 6 — HUD сцена
-```
-scenes/ui/hud.tscn — CanvasLayer с UI элементами
-```
-
-### Шаг 7 — Первый тест
-Запустить, проверить движение + стрельба + AI
-
-### Шаг 8 — Настроить анимации
-AnimationTree с переходами между состояниями
-
-### Шаг 9 — Первая миссия
-Сталинград, переправа — 3 задачи, диалоги, враги
 
 ---
 
@@ -120,6 +74,6 @@ AnimationTree с переходами между состояниями
 
 | Проблема | Статус |
 |---|---|
-| Анимации не подключены | Ожидает создания сцен |
-| HUD не имеет .tscn | Следующий шаг |
-| NavigationMesh не настроен | При создании main.tscn |
+| Враги не двигаются — нет NavigationMesh | Следующий шаг |
+| Нет HUD | Следующий шаг |
+| Анимации только у советского зимнего | При замене кубов |

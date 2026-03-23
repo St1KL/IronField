@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://enemy001"]
+
+[ext_resource type="Script" uid="uid://enemy_script" path="res://scripts/enemies/Enemy.gd" id="1_enemy"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_e01"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_e01"]
+size = Vector3(0.6, 1.6, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="Mat_e01"]
+albedo_color = Color(0.5, 0.2, 0.15)
+
+[sub_resource type="SphereShape3D" id="SphereShape_e01"]
+radius = 12.0
+
+[node name="Enemy" type="CharacterBody3D" unique_id=999888777]
+script = ExtResource("1_enemy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=999888001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_e01")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=999888002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+mesh = SubResource("BoxMesh_e01")
+surface_material_override/0 = SubResource("Mat_e01")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=999888003]
+
+[node name="DetectionArea" type="Area3D" parent="." unique_id=999888004]
+
+[node name="DetectionShape" type="CollisionShape3D" parent="DetectionArea" unique_id=999888005]
+shape = SubResource("SphereShape_e01")
+
+[node name="GunPivot" type="Node3D" parent="." unique_id=999888006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.2, 0.1)
+
+[node name="Muzzle" type="Node3D" parent="GunPivot" unique_id=999888007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.6)

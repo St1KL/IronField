@@ -1,20 +1,30 @@
 [gd_scene format=3 uid="uid://bnvxvpovy5nj8"]
 
 [ext_resource type="Script" uid="uid://da77vvedun66k" path="res://scripts/player/Soldier.gd" id="1_a6gwd"]
-[ext_resource type="PackedScene" uid="uid://e127kyl3tp3v" path="res://assets/characters/soviet_soldier/SKM_soldier_soviet_1941_winter.glb" id="2_61ced"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3i6nr"]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_001"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_001"]
+size = Vector3(0.6, 1.6, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="Mat_001"]
+albedo_color = Color(0.3, 0.45, 0.2)
 
 [node name="Soldier" type="CharacterBody3D" unique_id=766181467]
 script = ExtResource("1_a6gwd")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1225577040]
-transform = Transform3D(0.96, 0, 0, 0, 0.96, 0, 0, 0, 0.96, 0, 0.9, 0)
-shape = SubResource("CapsuleShape3D_3i6nr")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_001")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=111111111]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+mesh = SubResource("BoxMesh_001")
+surface_material_override/0 = SubResource("Mat_001")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=439088265]
-
-[node name="SKM_soldier_soviet_1941_winter" parent="." unique_id=1205912464 instance=ExtResource("2_61ced")]
 
 [node name="GunPivot" type="Node3D" parent="." unique_id=1290047327]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.2, 0.1)
